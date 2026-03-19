@@ -12,7 +12,14 @@ import (
 
 // Returns contents of index.html file to the client
 func HandleRoot(res http.ResponseWriter, req *http.Request) {
-	data, err := os.ReadFile("../index.html")
+	dir, err := os.Getwd()
+	if err != nil {
+		log.Println("Unable to get working directory", err)
+		res.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	data, err := os.ReadFile(dir + "/../index.html")
 
 	if err != nil {
 		log.Println("Error reading index.html file", err)
