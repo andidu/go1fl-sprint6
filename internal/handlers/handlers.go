@@ -20,14 +20,20 @@ func HandleRoot(res http.ResponseWriter, req *http.Request) {
 	}
 
 	data, err := os.ReadFile(dir + "/../index.html")
+	// Workaround for tests
+	dataTests, errTests := os.ReadFile(dir + "/index.html")
 
-	if err != nil {
+	if err != nil && errTests != nil {
 		log.Println("Error reading index.html file", err)
 		res.WriteHeader(http.StatusInternalServerError)
 		return
 	}
 
-	res.Write(data)
+	if err == nil {
+		res.Write(data)
+	} else {
+		res.Write(dataTests)
+	}
 }
 
 // Parses form, process file data and returns processed data to the client
